@@ -17,7 +17,7 @@ python3 -m unittest        # rule tests
 node parity_test.js        # browser engine gives the same answers as the Python one
 ```
 
-The browser demo is `docs/index.html` (static, retrieval runs in the page, host it on GitHub Pages for free).
+Live demo: https://ahmedmemon785.github.io/guide-assistant-demo/ (static page `docs/index.html`; retrieval runs in the page, so hosting is free).
 
 ## How it avoids made-up answers
 
