@@ -1,16 +1,66 @@
 [
- {"q": "my stripe webhook signature check fails after I added express.json middleware", "expect": "stripe-webhook-signature-verification-failed"},
- {"q": "customers are being charged but my store creates two orders", "expect": "woocommerce-duplicate-orders-webhook-retry"},
- {"q": "how do I make sure a retried webhook is only processed once", "expect": "stripe-webhook-idempotency-keys-explained"},
- {"q": "stripe returns 429 too many requests, what backoff should I use", "expect": "stripe-api-rate-limits-retry-strategy"},
- {"q": "my n8n workflow webhook returns 404 when I switch from test to production", "expect": "n8n-webhook-node-timeout-404"},
- {"q": "payments succeed in Stripe but my Lovable app never unlocks the paid features", "expect": "lovable-stripe-integration-not-working"},
- {"q": "how do I add connected accounts for sellers using laravel cashier", "expect": "stripe-connect-laravel-cashier-setup"},
- {"q": "paypal stopped sending instant payment notifications", "expect": "paypal-ipn-not-working-webhooks-migration"},
- {"q": "How do I set up Adyen webhooks?", "expect": null},
- {"q": "How do I integrate Square payments in my app?", "expect": null},
- {"q": "How do I deploy a Django app on Heroku?", "expect": null},
- {"q": "How do I configure Shopify checkout extensions?", "expect": null},
- {"q": "How do I reduce my Stripe processing fees?", "expect": null},
- {"q": "what would you charge to fix my checkout", "expect": "HUMAN"}
+ {
+  "q": "my stripe webhook signature check fails after I added express.json middleware",
+  "expect": "stripe-webhook-signature-verification-failed"
+ },
+ {
+  "q": "customers are being charged but my store creates two orders",
+  "expect": "woocommerce-duplicate-orders-webhook-retry"
+ },
+ {
+  "q": "how do I make sure a retried webhook is only processed once",
+  "expect": "stripe-webhook-idempotency-keys-explained"
+ },
+ {
+  "q": "stripe returns 429 too many requests, what backoff should I use",
+  "expect": "stripe-api-rate-limits-retry-strategy"
+ },
+ {
+  "q": "my n8n workflow webhook returns 404 when I switch from test to production",
+  "expect": "n8n-webhook-node-timeout-404"
+ },
+ {
+  "q": "payments succeed in Stripe but my Lovable app never unlocks the paid features",
+  "expect": "lovable-stripe-integration-not-working"
+ },
+ {
+  "q": "how do I add connected accounts for sellers using laravel cashier",
+  "expect": "stripe-connect-laravel-cashier-setup"
+ },
+ {
+  "q": "paypal stopped sending instant payment notifications",
+  "expect": "paypal-ipn-not-working-webhooks-migration"
+ },
+ {
+  "q": "How do I set up Adyen webhooks?",
+  "expect": null
+ },
+ {
+  "q": "How do I integrate Square payments in my app?",
+  "expect": null
+ },
+ {
+  "q": "How do I deploy a Django app on Heroku?",
+  "expect": null
+ },
+ {
+  "q": "How do I configure Shopify checkout extensions?",
+  "expect": null
+ },
+ {
+  "q": "How do I reduce my Stripe processing fees?",
+  "expect": null
+ },
+ {
+  "q": "what would you charge to fix my checkout",
+  "expect": "HUMAN"
+ },
+ {
+  "q": "refund webhook runs twice",
+  "expect": "NOT_HUMAN"
+ },
+ {
+  "q": "invoice.payment_failed webhook not firing",
+  "expect": "NOT_HUMAN"
+ }
 ]

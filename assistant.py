@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+CONTACT = "https://integrationdoctor.com/contact"
+
 STOPWORDS = set(
     "a an and are as at be but by can do does for from has have how i if in is it its my of on or our "
     "so that the their then there these they this to was we what when where which who why will with "
@@ -20,10 +22,13 @@ STOPWORDS = set(
 
 # Questions in these areas never go to the retrieval answer: a person decides.
 HUMAN_ONLY = re.compile(
-    r"\b(price|pricing|cost|quote|invoice|refund|billing|bill|charge me|contract|nda|"
-    r"hire you|hire ahmed|availability|discount|legal|terms|how much|would you charge|do you charge|your rates?)\b",
+    r"\b(how much (does|do|would|will) .{0,40}(cost|charge)|how much (do|would) you|"
+    r"(would|do|will) you charge|your (price|pricing|rates?|fees?|quote|availability)|"
+    r"quote|hire (you|ahmed|your team)|are you available|"
+    r"refund on my|your invoice|my invoice with|billing terms|your terms|nda|discount|"
+    r"(sign|draft|send) (a|the) contract)\b",
     re.I,
-)
+)  # buying intent only: "refund webhook" or "invoice.payment_failed" are real troubleshooting questions
 
 
 def stem(word: str) -> str:
@@ -160,11 +165,11 @@ class Assistant:
     def ask(self, question: str) -> Answer:
         if HUMAN_ONLY.search(question):
             return Answer("human", "That one needs a person (pricing, billing or contract). "
-                          "In a real deployment this opens a support ticket with the conversation (stubbed in this demo).", [])
+                          f"Please ask here: {CONTACT}", [])
         terms, hits = self.index.search(question, k=3)
         if not hits or not terms:
             return Answer("unknown", "I don't know. This isn't covered in the guides. "
-                          "In a real deployment this opens a support ticket with the conversation (stubbed in this demo).", [])
+                          f"You can ask a person here: {CONTACT}", [])
         score, top, counts = hits[0]
         unique = set(terms)
         coverage = sum(1 for t in unique if t in counts) / len(unique)
@@ -173,7 +178,7 @@ class Assistant:
         unknown = sum(1 for t in unique if t not in self.index.idf) / len(unique)
         if score < self.MIN_SCORE or coverage < self.MIN_COVERAGE or unknown >= self.MAX_UNKNOWN:
             return Answer("unknown", "I don't know. This isn't covered in the guides. "
-                          "In a real deployment this opens a support ticket with the conversation (stubbed in this demo).", [], coverage)
+                          f"You can ask a person here: {CONTACT}", [], coverage)
         passages = [h[1] for h in hits[:2] if h[0] >= 0.6 * score]
         sources = list(dict.fromkeys(p.url for p in passages))
         return Answer("answer", self.answerer.compose(question, passages), sources, coverage)

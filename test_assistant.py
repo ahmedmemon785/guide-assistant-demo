@@ -23,6 +23,11 @@ class Rules(unittest.TestCase):
         for q in ("How much does a webhook health check cost?", "I need a quote and a contract"):
             self.assertEqual(bot.ask(q).kind, "human", q)
 
+    def test_troubleshooting_words_are_not_buying_intent(self):
+        # "refund" and "invoice" appear in real webhook questions; they must not go to a person.
+        for q in ("refund webhook runs twice", "invoice.payment_failed webhook not firing"):
+            self.assertNotEqual(bot.ask(q).kind, "human", q)
+
     def test_empty_question_is_refused(self):
         self.assertEqual(bot.ask("   ").kind, "unknown")
 

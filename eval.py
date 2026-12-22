@@ -20,6 +20,9 @@ for c in cases:
         tally["human_total"] += 1
         ok = a.kind == "human"
         tally["human_ok"] += ok
+    elif exp == "NOT_HUMAN":
+        ok = a.kind != "human"
+        tally["answer_total"] += 0
     elif exp is None:
         tally["refuse_total"] += 1
         ok = a.kind == "unknown"

@@ -36,12 +36,13 @@ Live demo: https://ahmedmemon785.github.io/guide-assistant-demo/ (static page `d
 
 - The questions were written by the author from the guide topics. They are **not real support tickets**, so this is a smoke test, not a production metric.
 - The second held-out row is no longer a clean test, because the fixes (an unknown-word rule and extra pricing phrases) were made after seeing those failures. The first run is the honest number: 5/8 answerable, 2/5 refused.
+- A reviewer found that the first human-handoff rule sent real troubleshooting questions ("refund webhook runs twice", "invoice.payment_failed webhook not firing") to a person. The rule now matches buying intent only, and both questions are in `heldout.json` and the unit tests.
 - Where it still misses: guides on neighbouring topics (two WooCommerce checkout guides, two n8n guides) compete for the top spot, and the right guide is often second. A real deployment would add an embedding re-ranker or an LLM re-ranker.
 
 ## Limits
 
 - Extractive: it quotes passages, so answers read like documentation, not a conversation.
-- **Not built here:** logged-in permissions (a real build calls the product's API as the signed-in user), a real ticket system (the ticket is stubbed), cost caps and rate limits (no model, so nothing to cap yet), an admin page.
+- **Not built here:** logged-in permissions (a real build calls the product's API as the signed-in user), a real ticket system (unanswered questions link to a contact page instead), cost caps and rate limits (no model, so nothing to cap yet), an admin page.
 - Swapping the model: `Assistant` takes an `Answerer` (see `assistant.py`). An LLM answerer would receive the same retrieved passages and sit behind the same refusal rules. **No LLM answerer is included or tested in this repo.**
 
 ## Refresh the corpus

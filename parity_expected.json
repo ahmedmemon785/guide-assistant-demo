@@ -238,5 +238,15 @@
   "q": "what would you charge to fix my checkout",
   "kind": "human",
   "first": null
+ },
+ {
+  "q": "refund webhook runs twice",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/woocommerce-duplicate-orders-webhook-retry"
+ },
+ {
+  "q": "invoice.payment_failed webhook not firing",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/nextjs-stripe-webhook-handler-not-firing"
  }
 ]

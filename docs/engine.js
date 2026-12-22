@@ -5,7 +5,8 @@
     "so that the their then there these they this to was we what when where which who why will with " +
     "you your not no into than too very just about after before again any all each more most other " +
     "some such only own same should would could been being were also get got use used using").split(" "));
-  const HUMAN = /\b(price|pricing|cost|quote|invoice|refund|billing|bill|charge me|contract|nda|hire you|hire ahmed|availability|discount|legal|terms|how much|would you charge|do you charge|your rates?)\b/i;
+  const HUMAN = /\b(how much (does|do|would|will) .{0,40}(cost|charge)|how much (do|would) you|(would|do|will) you charge|your (price|pricing|rates?|fees?|quote|availability)|quote|hire (you|ahmed|your team)|are you available|refund on my|your invoice|my invoice with|billing terms|your terms|nda|discount|(sign|draft|send) (a|the) contract)\b/i;
+  const CONTACT = "https://integrationdoctor.com/contact";
   const P = { k1: 1.5, b: 0.75, titleBonus: 1.5, headBonus: 0.5, minCoverage: 0.5, minScore: 3.0, maxUnknown: 0.25 };
 
   function stem(w) {
@@ -49,9 +50,9 @@
     return { terms, hits: scored.slice(0, k).map(([s, i]) => [s, ix.chunks[i], ix.tf[i]]) };
   }
 
-  const UNKNOWN = "I don't know. This isn't covered in the guides. In a real deployment this opens a support ticket with the conversation (stubbed in this demo).";
+  const UNKNOWN = "I don't know. This isn't covered in the guides. You can ask a person here: " + CONTACT;
   function ask(ix, q) {
-    if (HUMAN.test(q)) return { kind: "human", text: "That one needs a person (pricing, billing or contract). In a real deployment this opens a support ticket with the conversation (stubbed in this demo).", sources: [] };
+    if (HUMAN.test(q)) return { kind: "human", text: "That one needs a person (pricing, billing or contract). Please ask here: " + CONTACT, sources: [] };
     const { terms, hits } = search(ix, q, 3);
     if (!hits.length || !terms.length) return { kind: "unknown", text: UNKNOWN, sources: [] };
     const [score, , counts] = hits[0];
