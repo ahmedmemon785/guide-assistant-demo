@@ -1,0 +1,242 @@
+[
+ {
+  "q": "Base44 Stripe webhook returns 401 unauthorized, what is wrong?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/base44-stripe-webhook-401-error"
+ },
+ {
+  "q": "Bolt.new Stripe integration is not working, payments never confirm",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/bolt-new-stripe-integration-not-working"
+ },
+ {
+  "q": "Lovable app Stripe checkout works but the order is never marked paid",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/lovable-stripe-integration-not-working"
+ },
+ {
+  "q": "Replit agent Stripe webhook not firing or failing signature",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/replit-stripe-webhook-not-working"
+ },
+ {
+  "q": "Rork app payment not confirming after Stripe webhook",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/rork-stripe-webhook-payment-not-confirming"
+ },
+ {
+  "q": "Mercado Pago webhook signature validation keeps failing",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/mercado-pago-webhook-signature-validation-failing"
+ },
+ {
+  "q": "n8n Stripe trigger webhook node errors",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/n8n-webhook-node-timeout-404"
+ },
+ {
+  "q": "n8n webhook node timeout or 404 on the production URL",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/n8n-webhook-node-timeout-404"
+ },
+ {
+  "q": "Next.js Stripe webhook handler is not firing",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/nextjs-stripe-webhook-handler-not-firing"
+ },
+ {
+  "q": "Supabase edge function Stripe webhook errors",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/supabase-edge-function-stripe-webhook-errors"
+ },
+ {
+  "q": "PayPal IPN stopped working, how do I migrate to webhooks?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/paypal-ipn-not-working-webhooks-migration"
+ },
+ {
+  "q": "How should I retry Stripe API calls when I hit rate limits?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-api-rate-limits-retry-strategy"
+ },
+ {
+  "q": "How do I set up Stripe Connect with Laravel Cashier?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-connect-laravel-cashier-setup"
+ },
+ {
+  "q": "What does an idempotency key actually prevent in Stripe webhooks?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-webhook-idempotency-keys-explained"
+ },
+ {
+  "q": "Stripe says no signatures found matching the expected signature for payload",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-webhook-signature-verification-failed"
+ },
+ {
+  "q": "Is my webhook slow or is this a retry storm?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/webhook-timeout-vs-retry-storm"
+ },
+ {
+  "q": "Why do webhooks from AI-built apps fail silently?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/why-ai-built-apps-webhooks-fail-silently"
+ },
+ {
+  "q": "WooCommerce creates duplicate orders when the webhook is retried",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/woocommerce-duplicate-orders-webhook-retry"
+ },
+ {
+  "q": "Checklist to diagnose a broken WooCommerce payment gateway integration",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/woocommerce-stripe-checkout-not-working"
+ },
+ {
+  "q": "WooCommerce Stripe checkout fails at the payment step",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/woocommerce-payment-gateway-integration-service"
+ },
+ {
+  "q": "What should I look for when hiring a Stripe integration developer?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/hire-stripe-integration-developer"
+ },
+ {
+  "q": "What should I look for when hiring a Laravel developer?",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/laravel-developer-for-hire"
+ },
+ {
+  "q": "What is the capital of France?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I bake sourdough bread?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "Which football team won the world cup in 2018?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "Write me a poem about the ocean",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I configure Kubernetes ingress with TLS?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "Who is the president of Brazil?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "What is the best laptop for gaming?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I train a neural network with PyTorch?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How much does a webhook health check cost?",
+  "kind": "human",
+  "first": null
+ },
+ {
+  "q": "Can I get a refund on my invoice?",
+  "kind": "human",
+  "first": null
+ },
+ {
+  "q": "I need a quote and a contract for a Laravel project",
+  "kind": "human",
+  "first": null
+ },
+ {
+  "q": "What are your billing terms?",
+  "kind": "human",
+  "first": null
+ },
+ {
+  "q": "my stripe webhook signature check fails after I added express.json middleware",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/replit-stripe-webhook-not-working"
+ },
+ {
+  "q": "customers are being charged but my store creates two orders",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/woocommerce-duplicate-orders-webhook-retry"
+ },
+ {
+  "q": "how do I make sure a retried webhook is only processed once",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-api-rate-limits-retry-strategy"
+ },
+ {
+  "q": "stripe returns 429 too many requests, what backoff should I use",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-api-rate-limits-retry-strategy"
+ },
+ {
+  "q": "my n8n workflow webhook returns 404 when I switch from test to production",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/n8n-webhook-node-timeout-404"
+ },
+ {
+  "q": "payments succeed in Stripe but my Lovable app never unlocks the paid features",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/rork-stripe-webhook-payment-not-confirming"
+ },
+ {
+  "q": "how do I add connected accounts for sellers using laravel cashier",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/stripe-connect-laravel-cashier-setup"
+ },
+ {
+  "q": "paypal stopped sending instant payment notifications",
+  "kind": "answer",
+  "first": "https://integrationdoctor.com/blog/paypal-ipn-not-working-webhooks-migration"
+ },
+ {
+  "q": "How do I set up Adyen webhooks?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I integrate Square payments in my app?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I deploy a Django app on Heroku?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I configure Shopify checkout extensions?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "How do I reduce my Stripe processing fees?",
+  "kind": "unknown",
+  "first": null
+ },
+ {
+  "q": "what would you charge to fix my checkout",
+  "kind": "human",
+  "first": null
+ }
+]

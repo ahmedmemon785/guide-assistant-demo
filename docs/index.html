@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide assistant demo: answers only from the guides</title>
+<style>
+  :root { --navy:#0f2c4c; --orange:#f5a623; --bg:#f6f8fb; --ink:#14202e; --muted:#5a6a7c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--navy); color:#fff; padding:20px 16px; }
+  header h1 { margin:0 auto; max-width:760px; font-size:1.25rem; }
+  header p { margin:6px auto 0; max-width:760px; color:#c9d6e6; font-size:.92rem; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; padding:12px; font-size:1rem; border:1px solid #b9c5d3; border-radius:8px; }
+  button { padding:12px 18px; font-size:1rem; font-weight:600; border:0; border-radius:8px; background:var(--orange); color:#1b1300; cursor:pointer; }
+  .chips { margin:10px 0 18px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { background:#fff; color:var(--navy); border:1px solid #b9c5d3; font-weight:500; padding:6px 10px; font-size:.85rem; }
+  .card { background:#fff; border:1px solid #dbe3ec; border-radius:10px; padding:14px 16px; margin:12px 0; }
+  .tag { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:99px; margin-bottom:8px; }
+  .answer .tag { background:#e3f4e8; color:#17653a; } .unknown .tag { background:#fff2d9; color:#7a4b00; } .human .tag { background:#e6ecf8; color:#233f7a; }
+  blockquote { margin:8px 0; padding:8px 12px; border-left:3px solid var(--orange); background:#fbfcfe; }
+  blockquote small { display:block; color:var(--muted); margin-top:4px; }
+  a { color:#0b5cad; } .q { color:var(--muted); font-size:.9rem; margin:0 0 6px; }
+  footer { max-width:760px; margin:0 auto; padding:8px 16px 32px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guide assistant demo</h1>
+  <p>Answers only from 22 public guides, with the source on every answer. If it isn't covered, it says so. Pricing, billing and contract questions go to a person.</p>
+</header>
+<main>
+  <form id="f"><input id="q" placeholder="Ask about Stripe, PayPal, WooCommerce or n8n webhooks..." autocomplete="off" aria-label="Your question"><button>Ask</button></form>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+</main>
+<footer>
+  This demo quotes passages from the guides at integrationdoctor.com. It uses no AI model and no server: retrieval runs in your browser, so it costs nothing to host.
+  The support ticket is stubbed. A real build would put an LLM behind the same retrieval and the same refusal rules.
+</footer>
+<script src="engine.js"></script>
+<script>
+const out = document.getElementById("out"), input = document.getElementById("q");
+const samples = ["Stripe says no signatures found matching the expected signature", "WooCommerce creates two orders for one payment", "How do I make a retried webhook run only once?", "How do I set up Adyen webhooks?", "How much does a webhook health check cost?"];
+let ix;
+fetch("index.json").then(r => r.json()).then(d => { ix = GuideAssistant.build(d); });
+const chips = document.getElementById("chips");
+samples.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.textContent = s; b.onclick = () => { input.value = s; run(s); }; chips.appendChild(b); });
+document.getElementById("f").onsubmit = e => { e.preventDefault(); run(input.value); };
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function run(q) {
+  if (!ix || !q.trim()) return;
+  const a = GuideAssistant.ask(ix, q);
+  const labels = { answer: "Answer from the guides", unknown: "I don't know", human: "Handed to a person" };
+  let body = "";
+  if (a.kind === "answer") {
+    body = a.passages.map(p => `<blockquote>${esc(p.text)}<small>${esc(p.title)}${p.heading ? ", section: " + esc(p.heading) : ""}</small></blockquote>`).join("")
+      + "<p>Sources: " + a.sources.map(s => `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace("https://", ""))}</a>`).join(", ") + "</p>";
+  } else body = `<p>${esc(a.text)}</p>`;
+  out.insertAdjacentHTML("afterbegin", `<div class="card ${a.kind}"><p class="q">${esc(q)}</p><span class="tag">${labels[a.kind]}</span>${body}</div>`);
+}
+</script>
+</body>
+</html>
