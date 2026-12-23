@@ -30,7 +30,15 @@ The simplest approach — a destination charge — puts the money on your platfo
 
 $paymentIntent = $stripe->paymentIntents->create([ 'amount' => $amountInCents, 'currency' => 'usd', 'application_fee_amount' => $platformFeeInCents, 'transfer_data' => [ 'destination' => $merchant->stripe_account_id, ], ]);
 
-Use this unless the connected merchant specifically needs the charge to show up on their own Stripe dashboard as if they received it directly — that requires separate charges and transfers instead, which is a materially different (and more error-prone) pattern involving your platform holding funds and issuing a manual Transfer object afterward.
+This fits when each payment belongs to one merchant. Two other cases need a different charge type:
+
+- The merchant should own the charge and see it in their own Stripe account, with refunds and disputes on their balance. Use a direct charge: create the PaymentIntent on the connected account by passing ['stripe_account' => $merchant->stripe_account_id] as the second argument, and drop transfer_data.
+
+- One cart holds items from several merchants. Use separate charges and transfers: charge the customer on your platform, then create one transfer per merchant. Refunding the customer does not pull those transfers back, so you have to reverse each one yourself.
+
+## A note on account types
+
+Stripe's docs now list Standard, Express and Custom as legacy account types and point new platforms to controller properties. Code that uses 'type' => 'express' keeps working for existing platforms. If you are starting today, read Stripe's controller properties guide before you copy the call above.
 
 ## Webhooks on Connect accounts need a second listener
 
@@ -46,15 +54,15 @@ Ahmed has spent about a decade building Laravel, PHP and payment integrations, a
 
 ### Does Laravel Cashier support Stripe Connect out of the box?
 
-Cashier's core package is built for a single-account SaaS billing model (subscriptions on your own account). Connect — routing payments to multiple connected accounts — needs the separate laravel/cashier-connect-like pattern: you call the base Stripe PHP SDK directly for account creation, onboarding links, and transfers, and only use Cashier itself for your own platform-side billing if you have any.
+Cashier's core package is built for a single-account SaaS billing model (subscriptions on your own account). Connect — routing payments to multiple connected accounts — is not covered by it: you call the Stripe PHP SDK directly for account creation, onboarding links, and transfers, and only use Cashier itself for your own platform-side billing if you have any.
 
 ### What's the actual account-creation code?
 
-Create an Express account with Stripe::accounts()->create(['type' => 'express', 'country' => ..., 'capabilities' => ['transfers' => ['requested' => true]]]), then generate an onboarding link with Stripe::accountLinks()->create(['account' => $account->id, 'refresh_url' => ..., 'return_url' => ..., 'type' => 'account_onboarding']) and redirect the connected merchant there. Store the account ID against your own merchant/user model — Stripe never gives you a way to look it up by anything else.
+Create an Express account with Stripe::accounts()->create(['type' => 'express', 'country' => ..., 'capabilities' => ['transfers' => ['requested' => true]]]), then generate an onboarding link with Stripe::accountLinks()->create(['account' => $account->id, 'refresh_url' => ..., 'return_url' => ..., 'type' => 'account_onboarding']) and redirect the connected merchant there. Save the account ID on your own merchant or user model straight away, because every later call needs it.
 
 ### How do I actually split a payment to a connected account?
 
-Pass application_fee_amount and transfer_data[destination] on the PaymentIntent (destination charges), or create a separate Transfer after a direct charge (separate charges and transfers). Destination charges are simpler and the right default unless your connected merchants need to see the charge on their own Stripe dashboard.
+Pass application_fee_amount and transfer_data[destination] on the PaymentIntent (destination charges), which is a destination charge and suits one merchant per payment. For a cart with several merchants, charge on your platform and create one transfer per merchant. If the merchant should own the charge, create it on their account as a direct charge.
 
 ## Stuck on this?
 

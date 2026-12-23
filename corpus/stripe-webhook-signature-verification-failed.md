@@ -74,7 +74,7 @@ If you've checked the above and the webhook is still failing in production, a se
 
 ### Stripe Connect in Laravel: Working Cashier Setup
 
-Real working code for Stripe Connect Express accounts in Laravel using Cashier Connect, including the parts the docs leave out.
+Working code for Stripe Connect Express accounts in Laravel, what Cashier does not cover, and which charge type splits the payment.
 
 ### Stripe Webhook Idempotency Keys Explained (Real Code)
 
