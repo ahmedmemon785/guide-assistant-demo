@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+from llm_answerer import LLMAnswerer, NotCovered
+
 CONTACT = "https://integrationdoctor.com/contact"
 
 STOPWORDS = set(
@@ -160,7 +162,7 @@ class Assistant:
 
     def __init__(self, corpus_dir: Path, answerer: Answerer | None = None):
         self.index = BM25(load_chunks(corpus_dir))
-        self.answerer = answerer or ExtractiveAnswerer()
+        self.answerer = answerer or LLMAnswerer.from_env() or ExtractiveAnswerer()
 
     def ask(self, question: str) -> Answer:
         if HUMAN_ONLY.search(question):
@@ -181,7 +183,15 @@ class Assistant:
                           f"You can ask a person here: {CONTACT}", [], coverage)
         passages = [h[1] for h in hits[:2] if h[0] >= 0.6 * score]
         sources = list(dict.fromkeys(p.url for p in passages))
-        return Answer("answer", self.answerer.compose(question, passages), sources, coverage)
+        try:
+            text = self.answerer.compose(question, passages)
+        except NotCovered:
+            return Answer("unknown", "I don't know. This isn't covered in the guides. "
+                          f"You can ask a person here: {CONTACT}", [], coverage)
+        except Exception:
+            # Model unreachable or its answer failed the quote check: stay free and safe.
+            text = ExtractiveAnswerer().compose(question, passages)
+        return Answer("answer", text, sources, coverage)
 
     def export_index(self, path: Path) -> None:
         """Write the chunks for the static browser demo (same retrieval in JS)."""

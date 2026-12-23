@@ -2,7 +2,7 @@
 
 A small support assistant that **answers only from a set of guides**, shows the source for every answer, says "I don't know" when the guides don't cover the question, and hands pricing, billing and contract questions to a person.
 
-It is a working example of the retrieval and refusal rules a help-center chatbot needs, built so it costs nothing to run: no AI model, no API key, no server.
+It is a working example of the retrieval and refusal rules a help-center chatbot needs, built so it costs nothing to run by default: no AI model, no API key, no server. An AI answer step is optional (see below).
 
 Corpus: the 22 public guides on [integrationdoctor.com](https://integrationdoctor.com) (the author's own site).
 Built by [Ahmed Memon](https://www.digisysalpha.com) with Claude Code under his direction.
@@ -43,7 +43,29 @@ Live demo: https://ahmedmemon785.github.io/guide-assistant-demo/ (static page `d
 
 - Extractive: it quotes passages, so answers read like documentation, not a conversation.
 - **Not built here:** logged-in permissions (a real build calls the product's API as the signed-in user), a real ticket system (unanswered questions link to a contact page instead), cost caps and rate limits (no model, so nothing to cap yet), an admin page.
-- Swapping the model: `Assistant` takes an `Answerer` (see `assistant.py`). An LLM answerer would receive the same retrieved passages and sit behind the same refusal rules. **No LLM answerer is included or tested in this repo.**
+- The live site integrationdoctor.com runs a separate, hosted version with an AI model. This repo is the retrieval part plus the optional step below.
+
+## Optional: add your own AI model
+
+Off by default. To turn it on, set environment variables (copy `.env.example`). Any OpenAI-compatible chat endpoint works: OpenAI, Groq, OpenRouter, Together, or a local Ollama or vLLM server.
+
+```bash
+export GUIDE_AI_BASE_URL=https://api.groq.com/openai/v1
+export GUIDE_AI_MODEL=<your model name>
+export GUIDE_AI_API_KEY=<your key>
+python3 assistant.py "Stripe says no signatures found matching the expected signature"
+```
+
+`GUIDE_AI_PROMPT` replaces the instructions sent to the model, and `GUIDE_AI_TIMEOUT` sets the timeout in seconds. If the base URL or model is empty, nothing changes and no network call is made.
+
+The safety rules stay in front of the model:
+
+- Retrieval, the unknown-word check and the human handoff run first. The model is never called for out-of-scope or pricing questions.
+- The model sees only the retrieved passages. It must return JSON: `covered`, a short `answer`, and `quotes`.
+- The answer is shown only if every quote appears word for word in a passage. If a quote is invented, the call fails or the output is not valid JSON, the assistant falls back to the free extractive answer.
+- If the model says the passages don't cover the question, the answer is "I don't know".
+
+The offline tests cover these paths with a fake model (`python3 -m unittest`). The model step has not been run against a real provider in this repo, and the quote check proves the quotes are real, not that the short answer is correct.
 
 ## Refresh the corpus
 
