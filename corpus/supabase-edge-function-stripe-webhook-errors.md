@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/supabase-edge-function-stripe-webhook-er
 
 By Ahmed Memon
 
-January 4, 2027
+December 17, 2026
 
 2 min read
 

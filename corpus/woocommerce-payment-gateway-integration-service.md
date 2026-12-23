@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/woocommerce-payment-gateway-integration-
 
 By Ahmed Memon
 
-December 23, 2026
+December 17, 2026
 
 2 min read
 

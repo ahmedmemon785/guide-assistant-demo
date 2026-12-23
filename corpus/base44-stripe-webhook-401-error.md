@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/base44-stripe-webhook-401-error
 
 By Ahmed Memon
 
-January 6, 2027
+December 17, 2026
 
 2 min read
 

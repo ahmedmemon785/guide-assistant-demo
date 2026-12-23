@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/bolt-new-stripe-integration-not-working
 
 By Ahmed Memon
 
-December 21, 2026
+December 17, 2026
 
 2 min read
 

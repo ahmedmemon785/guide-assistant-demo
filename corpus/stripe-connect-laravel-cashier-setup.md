@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/stripe-connect-laravel-cashier-setup
 
 By Ahmed Memon
 
-December 19, 2026
+December 17, 2026
 
 2 min read
 

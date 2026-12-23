@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/replit-stripe-webhook-not-working
 
 By Ahmed Memon
 
-December 22, 2026
+December 17, 2026
 
 2 min read
 

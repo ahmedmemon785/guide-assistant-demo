@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/woocommerce-stripe-checkout-not-working
 
 By Ahmed Memon
 
-December 24, 2026
+December 17, 2026
 
 2 min read
 

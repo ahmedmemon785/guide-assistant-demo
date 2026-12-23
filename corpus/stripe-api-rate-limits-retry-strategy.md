@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/stripe-api-rate-limits-retry-strategy
 
 By Ahmed Memon
 
-December 30, 2026
+December 17, 2026
 
 2 min read
 

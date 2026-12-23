@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/rork-stripe-webhook-payment-not-confirmi
 
 By Ahmed Memon
 
-January 7, 2027
+December 17, 2026
 
 2 min read
 

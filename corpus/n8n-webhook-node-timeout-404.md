@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/n8n-webhook-node-timeout-404
 
 By Ahmed Memon
 
-December 29, 2026
+December 17, 2026
 
 2 min read
 

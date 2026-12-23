@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/mercado-pago-webhook-signature-validatio
 
 By Ahmed Memon
 
-December 27, 2026
+December 17, 2026
 
 2 min read
 

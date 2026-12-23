@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/stripe-webhook-idempotency-keys-explaine
 
 By Ahmed Memon
 
-December 20, 2026
+December 17, 2026
 
 2 min read
 

@@ -2,7 +2,7 @@ url: https://integrationdoctor.com/blog/n8n-stripe-webhook-node-errors
 
 By Ahmed Memon
 
-December 28, 2026
+December 17, 2026
 
 2 min read
 
